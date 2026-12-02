@@ -197,7 +197,7 @@ export class EventService {
 
   // Same shape as a zod issue, so the form marks the end field like any other error.
   private ensureEndsAfterStart(startDate: Date, endDate: Date | null): void {
-    if (endDate !== null && endDate < startDate) {
+    if (endDate !== null && endDate <= startDate) {
       throw HttpError.badRequest(END_NOT_AFTER_START_MESSAGE, [
         { path: ['endDate'], message: END_NOT_AFTER_START_MESSAGE },
       ]);
